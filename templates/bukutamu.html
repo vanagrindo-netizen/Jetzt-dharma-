@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Buku Tamu</title>
+</head>
+<body>
+
+<h1>Buku Tamu</h1>
+
+<form method="POST">
+
+    Nama:<br>
+    <input type="text" name="nama"><br><br>
+
+    Pesan:<br>
+    <textarea name="pesan"></textarea><br><br>
+
+    <button type="submit">Kirim</button>
+
+</form>
+
+<hr>
+
+{% for d in daftar %}
+
+<b>{{ d.nama }}</b><br>
+{{ d.pesan }}
+
+<hr>
+
+{% endfor %}
+
+</body>
+</html>

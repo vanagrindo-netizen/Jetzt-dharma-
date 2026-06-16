@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Renungan Harian</title>
+
+<style>
+
+body{
+    margin:0;
+    padding:0;
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+    transition:background-image 1s ease-in-out;
+    font-family:Arial, sans-serif;
+}
+
+.kotak{
+    width:80%;
+    margin:auto;
+    margin-top:30px;
+    background:rgba(255,255,255,0.85);
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 0 10px rgba(0,0,0,0.3);
+}
+
+.menu{
+    margin-bottom:20px;
+}
+
+.menu a{
+    text-decoration:none;
+    padding:8px 15px;
+    background:#007bff;
+    color:white;
+    border-radius:5px;
+    margin-right:5px;
+}
+
+.menu a:hover{
+    background:#0056b3;
+}
+
+h1{
+    text-align:center;
+}
+
+.renungan{
+    margin-top:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="kotak">
+
+    <h1>📖 Renungan Harian</h1>
+
+    <div class="menu">
+        <a href="/login">Login Admin</a>
+        <a href="/bukutamu">Buku Tamu</a>
+    </div>
+
+    <hr>
+
+    {% for r in data %}
+
+        <div class="renungan">
+
+            <h2>{{ r.judul }}</h2>
+
+            <b>{{ r.ayat }}</b>
+
+            <p>{{ r.isi }}</p>
+
+            <hr>
+
+        </div>
+
+    {% else %}
+
+        <h3>Belum ada renungan</h3>
+
+    {% endfor %}
+
+</div>
+
+<script>
+
+const gambar = [
+
+    "/static/images/bg1.jpg",
+    "/static/images/bg2.jpg",
+    "/static/images/bg3.jpg",
+    "/static/images/bg4.jpg"
+
+];
+
+let posisi = 0;
+
+function gantiBackground(){
+
+    document.body.style.backgroundImage =
+        "url('" + gambar[posisi] + "')";
+
+    posisi++;
+
+    if(posisi >= gambar.length){
+        posisi = 0;
+    }
+}
+
+gantiBackground();
+
+setInterval(gantiBackground, 15000);
+
+</script>
+
+</body>
+</html>
